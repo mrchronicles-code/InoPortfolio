@@ -1,3 +1,24 @@
+@font-face {
+    font-family: 'Crayon Kids';
+    src: url('Fonts/Crayon%20Kids.otf') format('opentype');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Lazy Dog';
+    src: url('Fonts/lazy_dog.ttf') format('truetype');
+    font-display: swap;
+}
+
+* {
+    cursor: default;
+}
+
+a,
+button {
+    cursor: pointer;
+}
+
 html {
     min-height: 100%;
 }
@@ -15,10 +36,7 @@ body::before {
     content: "";
     position: fixed;
     inset: 0;
-    background-image: url('Images/testingbg.png');
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
+    background-repeat: repeat;
     z-index: 0;
     pointer-events: none;
 }
@@ -29,11 +47,13 @@ body > * {
 }
 
 .hero-group {
-    position: absolute;
-    top: clamp(70px, 10vh, 110px);
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(1050px, calc(100% - 40px));
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: min(920px, calc(100% - 40px));
+    margin: 0 auto;
+    padding-top: clamp(48px, 8vh, 90px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -41,7 +61,7 @@ body > * {
 }
 
 .my-portfolio-title {
-    width: min(700px, 100%);
+    width: min(540px, 82%);
     height: auto;
     display: block;
     margin: 0;
@@ -56,7 +76,7 @@ body > * {
 .button-container {
     position: relative;
     width: 100%;
-    margin-top: clamp(25px, 4vh, 50px);
+    margin-top: clamp(18px, 3vh, 30px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -151,11 +171,12 @@ body > * {
 }
 
 .projects-section {
-    position: absolute;
-    top: clamp(390px, 58vh, 540px);
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(1050px, calc(100% - 100px));
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: min(1120px, calc(100% - 40px));
+    margin: clamp(34px, 6vh, 60px) auto 64px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -167,14 +188,14 @@ body > * {
     width: 100%;
     display: flex;
     justify-content: center;
-    margin: 0 0 30px;
+    margin: 0 0 20px;
     z-index: 10;
 }
 
 #folderSearch {
-    width: 420px;
+    width: min(360px, 100%);
     max-width: 100%;
-    height: 48px;
+    height: 44px;
     padding: 10px 18px;
     box-sizing: border-box;
     border: 2px solid rgba(0, 0, 0, 0.2);
@@ -184,7 +205,7 @@ body > * {
     -webkit-backdrop-filter: blur(5px);
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
     font-family: 'Lazy Dog';
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: #222;
 }
 
@@ -196,15 +217,15 @@ body > * {
 .project-container {
     width: 100%;
     box-sizing: border-box;
-    padding: 35px;
+    padding: clamp(20px, 3vw, 30px);
     border: 2px solid rgba(0, 0, 0, 0.15);
-    border-radius: 30px;
+    border-radius: 24px;
     background: rgba(255, 255, 255, 0.18);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     overflow: visible;
-    margin-bottom: 80px;
+    margin-bottom: 48px;
 }
 
 .project-tabs {
@@ -212,7 +233,7 @@ body > * {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-bottom: 35px;
+    margin-bottom: 26px;
     position: relative;
 }
 
@@ -290,8 +311,14 @@ body > * {
 }
 
 .dropdown-arrow {
-    font-family: Arial, sans-serif;
-    font-size: 0.75rem;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
     transition: transform 0.25s ease;
 }
 
@@ -351,9 +378,9 @@ body > * {
 .activities {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 200px));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 200px));
     justify-content: center;
-    gap: 50px 45px;
+    gap: clamp(24px, 4vw, 38px);
 }
 
 .activity {
@@ -368,7 +395,7 @@ body > * {
 
 .folder-btn {
     position: relative;
-    width: clamp(110px, 15vw, 200px);
+    width: min(100%, clamp(96px, 12vw, 150px));
     aspect-ratio: 1.11;
     background: transparent;
     border: none;
@@ -415,26 +442,13 @@ body > * {
 @media (max-width: 850px) {
 
     .activities {
-        grid-template-columns: repeat(2, minmax(0, 160px));
-        gap: 30px 25px;
-    }
-
-    .folder-btn {
-        width: 160px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 150px));
+        gap: 26px 22px;
     }
 
 }
 
 @media (max-width: 600px) {
-
-    .hero-group {
-        top: 80px;
-        width: calc(100% - 40px);
-    }
-
-    .button-container {
-        margin-top: 25px;
-    }
 
     .nav-buttons {
         gap: 6px;
@@ -447,7 +461,6 @@ body > * {
     }
 
     .projects-section {
-        top: 300px;
         width: calc(100% - 40px);
         padding: 0;
     }
@@ -484,12 +497,8 @@ body > * {
     }
 
     .activities {
-        grid-template-columns: repeat(2, minmax(0, 120px));
-        gap: 25px 15px;
-    }
-
-    .folder-btn {
-        width: 120px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 100px), 120px));
+        gap: 22px 14px;
     }
 
     .button-container.scrolled {
@@ -509,21 +518,487 @@ body > * {
 @media (max-width: 350px) {
 
     .projects-section {
-        top: 350px;
         width: calc(100% - 30px);
     }
 
     .activities {
-        grid-template-columns: repeat(2, minmax(0, 105px));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 95px), 105px));
         gap: 20px 10px;
-    }
-
-    .folder-btn {
-        width: 105px;
     }
 
     .project-container {
         padding: 20px 10px;
     }
 
+}
+
+/* Soft grid-paper backdrop with the cool glow from the glass reference. */
+body {
+    background-color: #e8eff9;
+    color: #202844;
+}
+
+body::before {
+    background-color: #e8eff9;
+    background-image:
+        linear-gradient(rgba(89, 119, 176, 0.105) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(89, 119, 176, 0.105) 1px, transparent 1px),
+        linear-gradient(rgba(89, 119, 176, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(89, 119, 176, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px, 48px 48px, 12px 12px, 12px 12px;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 12% 18%, rgba(143, 133, 255, 0.3), transparent 36%),
+        radial-gradient(ellipse at 88% 12%, rgba(62, 214, 224, 0.27), transparent 34%),
+        radial-gradient(ellipse at 72% 88%, rgba(255, 139, 207, 0.2), transparent 38%);
+}
+
+.button-container.scrolled {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+    background: rgba(233, 240, 255, 0.58);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    box-shadow: 0 10px 35px rgba(49, 67, 119, 0.12);
+}
+
+.nav-buttons a,
+#folderSearch,
+.category-buttons button,
+.category-dropdown-toggle,
+.category-dropdown-menu,
+.project-container {
+    border-color: rgba(255, 255, 255, 0.72);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.67), rgba(229, 239, 255, 0.31));
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: 0 14px 38px rgba(70, 82, 138, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.project-container {
+    border-radius: 28px;
+}
+
+.nav-buttons a:hover,
+.category-buttons button:hover,
+.category-dropdown-toggle:hover {
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 12px 28px rgba(91, 104, 170, 0.19), inset 0 1px 0 #fff;
+}
+
+.category-buttons button.active,
+.category-dropdown-menu button.active {
+    background: linear-gradient(135deg, rgba(174, 204, 255, 0.78), rgba(224, 198, 255, 0.72));
+    border-color: rgba(255, 255, 255, 0.92);
+}
+
+.category-dropdown-menu {
+    background: rgba(239, 244, 255, 0.76);
+}
+
+.activity p {
+    font-size: clamp(0.82rem, 1.2vw, 0.95rem);
+    text-shadow: 0 1px 8px rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 600px) {
+    body::before {
+        background-size: 36px 36px, 36px 36px, 9px 9px, 9px 9px;
+    }
+}
+
+/* Desktop dashboard shell: brand and navigation stay in a left rail. */
+@media (min-width: 901px) {
+    .hero-group {
+        position: fixed;
+        inset: 18px auto 18px 18px;
+        width: 216px;
+        margin: 0;
+        padding: 24px 16px;
+        box-sizing: border-box;
+        justify-content: flex-start;
+        align-items: stretch;
+        border: 1px solid rgba(255, 255, 255, 0.56);
+        border-radius: 26px;
+        background: linear-gradient(160deg, rgba(57, 51, 109, 0.88), rgba(76, 74, 139, 0.76));
+        backdrop-filter: blur(24px) saturate(145%);
+        -webkit-backdrop-filter: blur(24px) saturate(145%);
+        box-shadow: 0 20px 50px rgba(38, 42, 91, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    }
+
+    .hero-group .my-portfolio-title {
+        width: min(100%, 178px);
+        margin: 4px auto 26px;
+    }
+
+    .hero-group .button-container {
+        width: 100%;
+        margin: 0;
+        display: block;
+    }
+
+    .hero-group .nav-title {
+        display: none;
+    }
+
+    .hero-group .nav-buttons,
+    .hero-group .button-container.scrolled .nav-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 10px;
+        width: 100%;
+        margin: 0;
+    }
+
+    .hero-group .nav-buttons a {
+        justify-content: flex-start;
+        flex: none;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 14px;
+        border: 1px solid transparent;
+        border-radius: 14px;
+        color: rgba(255, 255, 255, 0.88);
+        background: transparent;
+        box-shadow: none;
+        font-size: 0.98rem;
+        text-align: left;
+    }
+
+    .hero-group .nav-buttons a.active {
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.25);
+        background: linear-gradient(110deg, rgba(151, 175, 255, 0.4), rgba(222, 154, 241, 0.27));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 18px rgba(25, 25, 73, 0.15);
+    }
+
+    .hero-group .nav-buttons a:hover {
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.13);
+        box-shadow: none;
+        transform: translateX(3px);
+    }
+
+    .projects-section {
+        width: min(1120px, calc(100vw - 320px));
+        margin: 34px 40px 60px 270px;
+        padding: 0;
+    }
+}
+
+.dashboard-heading {
+    width: 100%;
+    margin: 0 0 24px;
+    color: #28314f;
+}
+
+.dashboard-heading .eyebrow {
+    margin: 0 0 8px;
+    color: #69769d;
+    font: 600 0.72rem/1.4 'Lazy Dog', sans-serif;
+    letter-spacing: 0.1em;
+}
+
+.dashboard-heading h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 3vw, 2.45rem);
+}
+
+.dashboard-heading > p:last-child {
+    margin: 7px 0 0;
+    color: #66708e;
+    font: 1rem/1.5 'Lazy Dog', sans-serif;
+}
+
+@media (max-width: 900px) {
+    .hero-group {
+        position: relative;
+        inset: auto;
+        width: calc(100% - 28px);
+        margin: 14px auto 0;
+        padding: 12px 16px;
+        box-sizing: border-box;
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 22px;
+        background: rgba(231, 238, 255, 0.56);
+        backdrop-filter: blur(20px) saturate(145%);
+        -webkit-backdrop-filter: blur(20px) saturate(145%);
+        box-shadow: 0 12px 32px rgba(70, 82, 138, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+    }
+
+    .hero-group .my-portfolio-title {
+        width: min(170px, 25vw);
+        flex: 0 0 auto;
+    }
+
+    .hero-group .button-container {
+        width: auto;
+        flex: 1;
+        margin: 0;
+    }
+
+    .hero-group .nav-title {
+        display: none;
+    }
+
+    .hero-group .nav-buttons,
+    .hero-group .button-container.scrolled .nav-buttons {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        gap: clamp(4px, 1.2vw, 12px);
+        width: 100%;
+        margin: 0;
+    }
+
+    .hero-group .nav-buttons a {
+        flex: 0 1 auto;
+        width: auto;
+        padding: 9px clamp(8px, 1.5vw, 16px);
+        border-radius: 13px;
+        font-size: clamp(0.72rem, 1.5vw, 0.9rem);
+    }
+
+    .projects-section {
+        width: min(760px, calc(100% - 36px));
+        margin: 32px auto 54px;
+        padding: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .hero-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero-group .my-portfolio-title {
+        width: min(150px, 45vw);
+    }
+
+    .hero-group .button-container {
+        width: 100%;
+    }
+
+    .hero-group .nav-buttons,
+    .hero-group .button-container.scrolled .nav-buttons {
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .hero-group .nav-buttons a {
+        flex: 1 1 0;
+        justify-content: center;
+        padding: 8px 5px;
+        font-size: 0.74rem;
+    }
+
+    .dashboard-heading {
+        margin-bottom: 18px;
+    }
+
+    .dashboard-heading .eyebrow {
+        font-size: 0.62rem;
+    }
+}
+
+/* Keep the project controls and folders, but remove their enclosing panel. */
+.project-container {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+}
+
+/* Place the category dropdown directly beside the project search field. */
+.projects-section {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(150px, 200px);
+    justify-content: start;
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 22px;
+}
+
+.dashboard-heading {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.search-panel {
+    grid-column: 1;
+    width: 100%;
+    margin: 0;
+}
+
+#folderSearch {
+    width: 100%;
+    min-width: 0;
+}
+
+.project-container {
+    display: contents;
+}
+
+.project-tabs {
+    grid-column: 2;
+    width: 100%;
+    margin: 0;
+}
+
+.category-buttons {
+    display: none;
+}
+
+.category-dropdown {
+    display: block;
+    width: 100%;
+}
+
+.category-dropdown-toggle {
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 15px;
+    font-family: 'Lazy Dog', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.category-dropdown-toggle *,
+.category-dropdown-menu,
+.category-dropdown-menu button {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.activities {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    justify-content: start;
+    align-items: start;
+    column-gap: 16px;
+}
+
+.activity {
+    text-align: left;
+}
+
+.folder-btn {
+    display: block;
+    width: min(100%, 180px);
+}
+
+.activity p {
+    width: min(100%, 180px);
+    text-align: center;
+}
+
+@media (max-width: 520px) {
+    .projects-section {
+        grid-template-columns: minmax(0, 1fr) minmax(126px, 0.72fr);
+        column-gap: 10px;
+        row-gap: 18px;
+    }
+}
+
+@media (max-width: 520px) {
+    .activities {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Green glass palette. */
+body {
+    background-color: #edf4e9;
+    color: #263b2d;
+}
+
+body::before {
+    background-color: #edf4e9;
+    background-image:
+        linear-gradient(rgba(75, 126, 75, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(75, 126, 75, 0.12) 1px, transparent 1px),
+        linear-gradient(rgba(75, 126, 75, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(75, 126, 75, 0.045) 1px, transparent 1px);
+}
+
+body::after {
+    background:
+        radial-gradient(ellipse at 12% 18%, rgba(116, 181, 119, 0.29), transparent 36%),
+        radial-gradient(ellipse at 88% 12%, rgba(111, 195, 146, 0.23), transparent 34%),
+        radial-gradient(ellipse at 72% 88%, rgba(190, 215, 133, 0.2), transparent 38%);
+}
+
+.button-container.scrolled {
+    background: rgba(235, 245, 231, 0.7);
+    box-shadow: 0 10px 35px rgba(54, 94, 57, 0.14);
+}
+
+.nav-buttons a,
+#folderSearch,
+.category-dropdown-toggle,
+.category-dropdown-menu {
+    border-color: rgba(255, 255, 255, 0.78);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(224, 239, 218, 0.43));
+    box-shadow: 0 14px 38px rgba(64, 99, 65, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.category-dropdown-menu {
+    background: rgba(238, 247, 234, 0.9);
+}
+
+.category-dropdown-menu button.active {
+    background: linear-gradient(135deg, rgba(156, 207, 143, 0.7), rgba(204, 226, 163, 0.7));
+}
+
+.hero-group .nav-buttons a.active {
+    background: linear-gradient(110deg, rgba(143, 201, 136, 0.42), rgba(185, 215, 146, 0.3));
+}
+
+.dashboard-heading {
+    color: #284231;
+}
+
+.dashboard-heading > p:last-child {
+    color: #5e7662;
+}
+
+@media (min-width: 901px) {
+    .hero-group {
+        background: linear-gradient(160deg, rgba(42, 79, 54, 0.92), rgba(68, 111, 75, 0.82));
+        box-shadow: 0 20px 50px rgba(43, 78, 47, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-group {
+        background: rgba(235, 245, 231, 0.72);
+        box-shadow: 0 12px 32px rgba(64, 99, 65, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+    }
+}
+
+html,
+body {
+    height: 100%;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
 }

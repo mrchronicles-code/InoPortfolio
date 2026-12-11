@@ -26,9 +26,9 @@
         </a>
 
         <div class="nav-buttons">
-            <a href="#projects">Works</a>
-            <a href="about.html#about">About Me</a>
-            <a href="about.html#contact">Contact</a>
+            <a href="#projects" class="active" aria-current="page">Works</a>
+            <a href="about.html">About Me</a>
+            <a href="contact.html">Contact</a>
         </div>
 
     </div>
@@ -36,6 +36,11 @@
 </div>
 
 <div class="projects-section" id="projects">
+
+    <header class="dashboard-heading">
+        <h1>My Works</h1>
+        <p>Browse my activities, projects, and school work.</p>
+    </header>
 
     <div class="search-panel">
 
@@ -85,7 +90,9 @@
 
                     <span id="categoryDropdownText">All</span>
 
-                    <span class="dropdown-arrow">▾</span>
+                    <svg class="dropdown-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M19.5 9.75 12 17.25 4.5 9.75"></path>
+                    </svg>
 
                 </button>
 
@@ -121,7 +128,7 @@
 
         <div class="activities" id="projects-list">
 
-            <div class="activity" data-category="activity">
+            <div class="activity" data-category="activity" data-added="1">
 
                 <button
                     class="folder-btn"
@@ -146,7 +153,7 @@
             </div>
 
 
-            <div class="activity" data-category="activity">
+            <div class="activity" data-category="activity" data-added="2">
 
                 <button
                     class="folder-btn"

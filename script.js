@@ -1,19 +1,11 @@
-const mainNav = document.getElementById("mainNav");
-
-window.addEventListener("scroll", () => {
-
-    if (window.scrollY > 300) {
-        mainNav.classList.add("scrolled");
-    } else {
-        mainNav.classList.remove("scrolled");
-    }
-
-});
-
-
 const projectTabs = document.querySelectorAll(".category-buttons button");
 const dropdownItems = document.querySelectorAll(".category-dropdown-menu button");
-const activityItems = document.querySelectorAll(".activity");
+const activityItems = [...document.querySelectorAll(".activity")];
+
+// Give each new folder the next data-added number to keep newest items first.
+activityItems
+    .sort((first, second) => Number(second.dataset.added || 0) - Number(first.dataset.added || 0))
+    .forEach((activity) => activity.parentElement.append(activity));
 const folderSearch = document.getElementById("folderSearch");
 
 const categoryButtons = document.querySelector(".category-buttons");
@@ -182,32 +174,8 @@ function checkCategoryLayout() {
         return;
     }
 
-    categoryButtons.style.display = "flex";
-    categoryDropdown.style.display = "none";
-
-    const needsDropdown =
-        categoryButtons.scrollWidth >
-        categoryButtons.clientWidth + 1;
-
-    if (needsDropdown) {
-
-        categoryButtons.style.display = "none";
-        categoryDropdown.style.display = "block";
-
-    } else {
-
-        categoryButtons.style.display = "flex";
-        categoryDropdown.style.display = "none";
-
-        categoryDropdownMenu.classList.remove("open");
-        categoryDropdownToggle.classList.remove("open");
-
-        categoryDropdownToggle.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-
-    }
+    categoryButtons.style.display = "none";
+    categoryDropdown.style.display = "block";
 
 }
 
@@ -220,34 +188,5 @@ window.addEventListener("load", () => {
     checkCategoryLayout();
 
     updateCategory("all");
-
-    const params =
-        new URLSearchParams(window.location.search);
-
-    if (params.get("scroll") === "projects") {
-
-        history.replaceState(
-            null,
-            "",
-            window.location.pathname
-        );
-
-        setTimeout(() => {
-
-            const projectsSection =
-                document.getElementById("projects");
-
-            if (projectsSection) {
-
-                projectsSection.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-
-            }
-
-        }, 100);
-
-    }
 
 });
