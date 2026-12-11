@@ -74,6 +74,18 @@ body > * {
     filter: drop-shadow(0 0 30px rgba(255, 215, 120, 0.35));
 }
 
+.brand-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+}
+
+.brand-link:focus-visible {
+    outline: 3px solid rgba(55, 126, 67, 0.8);
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
 .button-container {
     position: relative;
     width: 100%;
@@ -864,6 +876,11 @@ body::after {
         background: rgba(235, 245, 231, 0.72);
         box-shadow: 0 12px 32px rgba(64, 99, 65, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.82);
     }
+
+    .hero-group .brand-link {
+        width: fit-content;
+        flex: 0 1 auto;
+    }
 }
 
 /* Scrapbook-inspired About page: cream paper against a green grid. */
@@ -1002,9 +1019,26 @@ body::after {
 }
 
 @media (max-width: 760px) {
+    html,
+    body {
+        height: 100%;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
+
     .about-page {
         width: min(700px, calc(100% - 28px));
+        height: calc(100dvh - 140px);
+        max-height: calc(100dvh - 140px);
         margin: 28px auto 48px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(66, 118, 70, 0.65) rgba(66, 118, 70, 0.1);
     }
 
     .id-card {
@@ -1038,6 +1072,11 @@ body::after {
 }
 
 @media (max-width: 520px) {
+    .about-page {
+        height: calc(100dvh - 180px);
+        max-height: calc(100dvh - 180px);
+    }
+
     .id-card {
         gap: 24px;
         padding: 26px 20px;
@@ -1063,4 +1102,15 @@ body {
     min-height: 100vh;
     overflow-y: visible;
     overscroll-behavior-y: auto;
+}
+
+@media (max-width: 760px) {
+    html,
+    body {
+        height: 100%;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
 }

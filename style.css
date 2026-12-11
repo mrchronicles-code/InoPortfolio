@@ -73,6 +73,18 @@ body > * {
     filter: drop-shadow(0 0 30px rgba(255, 215, 120, 0.35));
 }
 
+.brand-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+}
+
+.brand-link:focus-visible {
+    outline: 3px solid rgba(55, 126, 67, 0.8);
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
 .button-container {
     position: relative;
     width: 100%;
@@ -689,7 +701,7 @@ body::after {
     }
 
     .projects-section {
-        width: min(1120px, calc(100vw - 320px));
+        width: calc(100vw - 310px);
         margin: 34px 40px 60px 270px;
         padding: 0;
     }
@@ -828,7 +840,7 @@ body::after {
 /* Place the category dropdown directly beside the project search field. */
 .projects-section {
     display: grid;
-    grid-template-columns: minmax(0, 320px) minmax(150px, 200px);
+    grid-template-columns: minmax(0, 320px) minmax(150px, 200px) minmax(0, 1fr);
     justify-content: start;
     align-items: center;
     column-gap: 14px;
@@ -890,10 +902,48 @@ body::after {
 
 .activities {
     grid-column: 1 / -1;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     justify-content: start;
     align-items: start;
     column-gap: 16px;
+    max-height: max(160px, calc(100dvh - 300px));
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(66, 118, 70, 0.65) rgba(66, 118, 70, 0.1);
+    padding-right: 8px;
+    box-sizing: border-box;
+}
+
+.activities::-webkit-scrollbar {
+    width: 8px;
+}
+
+.activities::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: rgba(66, 118, 70, 0.1);
+}
+
+.activities::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: rgba(66, 118, 70, 0.6);
+    background-clip: padding-box;
+}
+
+@media (max-width: 700px) {
+    .activities {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .activities {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 .activity {
@@ -991,6 +1041,11 @@ body::after {
     .hero-group {
         background: rgba(235, 245, 231, 0.72);
         box-shadow: 0 12px 32px rgba(64, 99, 65, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+    }
+
+    .hero-group .brand-link {
+        width: fit-content;
+        flex: 0 1 auto;
     }
 }
 
